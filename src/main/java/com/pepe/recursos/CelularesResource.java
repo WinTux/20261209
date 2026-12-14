@@ -41,4 +41,11 @@ public class CelularesResource {
         }).collect(Collectors.toList());
         return Response.ok(listaCelulares).build();
     }
+    @DELETE
+    @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response eliminarCelular(@PathParam("id") int id){
+        listaCelulares.removeIf(cel -> cel.getId() == id);
+        return Response.ok(listaCelulares).build();
+    }
 }
